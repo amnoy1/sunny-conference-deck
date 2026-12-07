@@ -373,6 +373,10 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .path-card p { font-size: 31px; font-weight: 500; line-height: 1.35; }
 .path-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
 .path-card:last-child.lit .badge { background: linear-gradient(140deg, var(--red), #a3122b); box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 40px rgba(227,32,63,.7); }
+.path-card:last-child.lit .badge svg { animation: heartbeat 1.3s ease-in-out 1s infinite; transform-origin: center; }
+.path-card:last-child.lit .badge { animation: heartglow 1.3s ease-in-out 1s infinite; }
+@keyframes heartbeat { 0%, 40%, 100% { transform: scale(1); } 12% { transform: scale(1.22); } 24% { transform: scale(.96); } 32% { transform: scale(1.14); } }
+@keyframes heartglow { 0%, 40%, 100% { box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 40px rgba(227,32,63,.7); } 12%, 32% { box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 70px rgba(227,32,63,1); } }
 
 /* ============================================================
    ME — who is Sunny
