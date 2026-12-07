@@ -174,9 +174,13 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .node h3 { font-size: 29px; line-height: 1.15; }
 .node p { font-size: 19px; font-weight: 300; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 .node .accent { color: #fff; font-weight: 500; }
+/* lift the whole orbit 30px to make room for the fifth card */
+#orbit .orbit-svg { top: -30px; bottom: auto; }
+#orbit .core { margin-top: -140px; }
+#orbit .node { margin-top: -102px; width: 440px; margin-left: -220px; }
 
 .summary {
-  position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 32px; font-weight: 500;
+  position: absolute; left: 0; right: 0; top: 812px; text-align: center; font-size: 30px; font-weight: 500;
   opacity: 0; transform: translateY(14px); transition: opacity 1.2s var(--ease) 1s, transform 1.2s var(--ease) 1s;
 }
 .summary.on { opacity: 1; transform: none; }
@@ -477,6 +481,42 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .players .punch { top: 715px; }
 
 /* ============================================================
+   DNA — Family In DNA
+============================================================ */
+.dna .head h1 { font-size: 76px; }
+.dna .head h1 .en { direction: ltr; unicode-bidi: isolate; }
+.helix { position: absolute; left: 0; top: 200px; width: 1600px; height: 90px; overflow: visible; opacity: .55; }
+.helix path { fill: none; stroke-width: 2.2; }
+.helix .a { stroke: #9CC3FF; } .helix .b { stroke: rgba(227,32,63,.8); }
+.helix line { stroke: rgba(156,195,255,.28); stroke-width: 1.5; }
+.helix g { animation: helixFlow 14s linear infinite; }
+@keyframes helixFlow { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+.dna-row { position: absolute; top: 320px; left: 90px; right: 90px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.dna-card {
+  padding: 34px 26px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;
+  opacity: .3; filter: blur(1px); transform: translateY(10px) scale(.97);
+  transition: opacity .9s var(--ease), filter .9s var(--ease), transform 1s var(--ease), box-shadow 1s;
+}
+.dna-card .badge { width: 76px; height: 76px; border-radius: 22px; }
+.dna-card .badge svg { width: 38px; height: 38px; }
+.dna-card h3 { font-size: 34px; line-height: 1.15; }
+.dna-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
+.partner {
+  position: absolute; left: 190px; right: 190px; top: 600px; padding: 30px 44px; display: flex; align-items: center; gap: 40px;
+  border-color: rgba(156,195,255,.5);
+  opacity: 0; transform: translateY(20px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+.partner.on { opacity: 1; transform: none; box-shadow: 0 24px 60px rgba(0,0,0,.35), 0 0 80px rgba(120,170,255,.35); }
+.partner .badge { width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(140deg, var(--red), #a3122b); box-shadow: 0 0 30px rgba(227,32,63,.6); }
+.partner .badge svg { width: 38px; height: 38px; }
+.partner .txt { flex: 1; }
+.partner .txt small { display: block; font-size: 22px; font-weight: 300; color: var(--muted); }
+.partner .txt b { display: block; font-size: 36px; font-weight: 900; line-height: 1.2; margin-top: 4px; }
+.partner .num { text-align: center; white-space: nowrap; }
+.partner .num .big { font-size: 74px; font-weight: 900; line-height: 1; }
+.partner .num .lbl { font-size: 22px; font-weight: 300; color: var(--muted); margin-top: 6px; }
+
+/* ============================================================
    PRODUCTS — three names that sound alike
 ============================================================ */
 .orbs { position: absolute; top: 230px; left: 0; right: 0; display: flex; justify-content: center; gap: 90px; }
@@ -600,7 +640,42 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     <div class="path">
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><p>משבר כלכלי משפחתי הפך לנקודת מפנה</p></div>
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><p>העזרה למשפחה גילתה לי את הכוח שבתכנון ובקבלת החלטות</p></div>
-      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לעזור למשפחות לבנות עתיד כלכלי בטוח יותר</p></div>
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לבנות עתיד כלכלי טוב יותר למשפחות</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAYERS — who manages your money ===================== -->
+  <section class="slide players" id="players" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1>מי מנהל לכם את הכסף?</h1>
+      <p>בשוק הפנסיוני יש כמה סוגים של אנשי מקצוע. כדאי לדעת מי עומד מולכם</p>
+    </div>
+    <div class="players-row" id="playersRow">
+      <div class="player glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></div><h3>מנהלי הסדרים</h3><p>עובדים מול המעסיק, ומשרתים קודם כל אותו</p></div>
+      <div class="player glass rise" style="--d:.45"><div class="badge"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>עבודה ישירה</h3><p>מוקד טלפוני, ואין מי שמעדכן אתכם לאורך השנים</p></div>
+      <div class="player glass rise" style="--d:.6"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><h3>סוכן ביטוח עצמאי</h3><p>לרוב עובד מול מספר מצומצם של גופים</p></div>
+      <div class="player glass rise" style="--d:.75"><div class="badge"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>משפיעני רשת</h3><p>תוכן בלי רישיון פנסיוני, ולפעמים מטעה</p></div>
+      <div class="player glass pro rise" style="--d:.9"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></div><h3>מתכנן פיננסי פנסיוני בעל רישיון</h3><p>רישיון כפול, עבודה מול כל הגופים בשוק, וליווי לאורך שנים</p></div>
+    </div>
+    <div class="punch">השאלה היא לא רק <b>מה</b> יש לכם, אלא <b>מי</b> דואג לזה.</div>
+  </section>
+
+  <!-- ===================== DNA — Family In DNA ===================== -->
+  <section class="slide dna" id="dna" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1><span class="en grad-text">Family in DNA</span></h1>
+    </div>
+    <svg class="helix rise" style="--d:.2" id="helix" viewBox="0 0 1600 90" aria-hidden="true"></svg>
+    <div class="dna-row">
+      <div class="dna-card glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>פתרונות של סוכנות בוטיק</h3></div>
+      <div class="dna-card glass rise" style="--d:.4"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M12 17.5s-2-1.2-2-2.6a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.4-2 2.6-2 2.6z"/></svg></div><h3>יחס אישי</h3></div>
+      <div class="dna-card glass rise" style="--d:.5"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>זמינות</h3></div>
+      <div class="dna-card glass rise" style="--d:.6"><div class="badge"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div><h3>שירות VIP</h3></div>
+    </div>
+    <div class="partner glass" id="partner">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="txt"><small>ולבסוף</small><b>שותפות עם קבוצת פרופיט פייננשל גרופ</b></div>
+      <div class="num"><div class="big grad-text">מעל <span class="count" data-to="100">0</span></div><div class="lbl">מיליארד ₪ בניהול ללקוחותיה</div></div>
     </div>
   </section>
 
@@ -608,7 +683,7 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
   <section class="slide s2" id="orbit" data-mood="1">
     <div class="head rise" style="--d:0">
       <h1>פמילי אין: <span class="grad-text">המשפחה שלכם במרכז</span></h1>
-      <p>סוכנות בוטיק שרואה את התמונה הכלכלית והביטוחית של המשפחה כולה</p>
+      <p>למה חשוב שתכנון פיננסי יהיה מותאם אישית לכם</p>
     </div>
 
     <svg class="orbit-svg" viewBox="0 0 1600 900" aria-hidden="true">
@@ -623,32 +698,37 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       </defs>
       <g class="spin-slow"><ellipse class="ring-faint" cx="800" cy="490" rx="400" ry="170"/></g>
       <ellipse class="ring" id="ring" cx="800" cy="490" rx="560" ry="218" pathLength="1"/>
-      <path class="ln" d="M911 459 Q1010 420 1110 402" pathLength="1"/>
-      <path class="ln" d="M689 459 Q590 420 490 402" pathLength="1"/>
-      <path class="ln" d="M911 521 Q1010 560 1110 578" pathLength="1"/>
-      <path class="ln" d="M689 521 Q590 560 490 578" pathLength="1"/>
+      <path class="ln" d="M895 445 Q1000 380 1090 352" pathLength="1"/>
+      <path class="ln" d="M705 445 Q600 380 510 352" pathLength="1"/>
+      <path class="ln" d="M895 535 Q1000 550 1090 547" pathLength="1"/>
+      <path class="ln" d="M705 535 Q600 550 510 547" pathLength="1"/>
+      <path class="ln" d="M800 600 Q812 638 800 675" pathLength="1"/>
     </svg>
 
     <div class="core rise" style="--d:.3"><span>המשפחה<br>שלכם</span></div>
 
-    <div class="node" style="left:1310px; top:400px">
+    <div class="node" style="left:1310px; top:357px">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 7.9l2.1 2.1M19.1 7.9 17 10M2 13h2M20 13h2"/></svg></div>
       <div><h3>פנסיה ופרישה</h3><p>קרנות פנסיה, ביטוחי מנהלים, קופות גמל וקרנות השתלמות</p></div>
     </div>
-    <div class="node" style="left:290px; top:400px">
+    <div class="node" style="left:290px; top:357px">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div>
       <div><h3>תכנון פיננסי</h3><p>מה עושים עם כסף פנוי, חיסכון לילדים, והתאמה למטרות שלכם</p></div>
     </div>
-    <div class="node" style="left:1310px; top:580px">
+    <div class="node" style="left:1310px; top:552px">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <div><h3>הגנה על המשפחה</h3><p>מחלה, פטירה, אובדן כושר עבודה, ואילו כיסויים קיימים</p></div>
     </div>
-    <div class="node" style="left:290px; top:580px">
+    <div class="node" style="left:290px; top:552px">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/></svg></div>
-      <div><h3>רגעי האמת</h3><p>תביעות ומימוש זכויות, כולל תאונות אישיות וסיעוד</p></div>
+      <div><h3>צמתים בחיים</h3><p>טיפול בתביעות, שינוי מצב רפואי, עזיבת עבודה, פדיון פיצויים, תאונות אישיות, רפורמות ביטוח בעיתות משבר</p></div>
+    </div>
+    <div class="node" id="taxNode" style="left:800px; top:747px; width:470px; margin-left:-235px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></div>
+      <div><h3>אופטימיזציית מיסוי</h3><p>מכשירים פיננסיים שמאפשרים דחיית מס, תיקון 190 לבני 60 ומעלה, קיבוע זכויות</p></div>
     </div>
 
-    <div class="summary" id="summary">שאלה שתשאלו את עצמכם: <b>האם יש לכם מישהו שרואה את התמונה המלאה?</b></div>
+    <div class="summary" id="summary">שאלו את עצמכם: <b>מי מנהל היום את התוכנית הפיננסית שלכם? והאם היא מותאמת לצרכים האישיים שלכם?</b></div>
   </section>
 
   <!-- ===================== COMPARE — two deposit examples ===================== -->
@@ -696,22 +776,6 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     <div class="punch">על כמה מהן <b>יש לכם תשובה</b> היום?</div>
   </section>
 
-  <!-- ===================== PLAYERS — who manages your money ===================== -->
-  <section class="slide players" id="players" data-mood="1">
-    <div class="head rise" style="--d:0">
-      <h1>מי מנהל לכם את הכסף?</h1>
-      <p>בשוק הפנסיוני יש כמה סוגים של אנשי מקצוע. כדאי לדעת מי עומד מולכם</p>
-    </div>
-    <div class="players-row" id="playersRow">
-      <div class="player glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></div><h3>מנהלי הסדרים</h3><p>עובדים מול המעסיק, ומשרתים קודם כל אותו</p></div>
-      <div class="player glass rise" style="--d:.45"><div class="badge"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>עבודה ישירה</h3><p>מוקד טלפוני, ואין מי שמעדכן אתכם לאורך השנים</p></div>
-      <div class="player glass rise" style="--d:.6"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><h3>סוכן ביטוח עצמאי</h3><p>לרוב עובד מול מספר מצומצם של גופים</p></div>
-      <div class="player glass rise" style="--d:.75"><div class="badge"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>משפיעני רשת</h3><p>תוכן בלי רישיון פנסיוני, ולפעמים מטעה</p></div>
-      <div class="player glass pro rise" style="--d:.9"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></div><h3>מתכנן פיננסי פנסיוני בעל רישיון</h3><p>רישיון כפול, עבודה מול כל הגופים בשוק, וליווי לאורך שנים</p></div>
-    </div>
-    <div class="punch">השאלה היא לא רק <b>מה</b> יש לכם, אלא <b>מי</b> דואג לזה.</div>
-  </section>
-
   <!-- ===================== PRODUCTS — three names that sound alike ===================== -->
   <section class="slide products" id="products" data-mood="1">
     <div class="head rise" style="--d:0">
@@ -730,36 +794,6 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       <div class="chip glass rise" style="--d:1.45">יש בו הגנה ביטוחית מובנית<span class="qm">?</span></div>
     </div>
     <div class="punch">ומה <b class="red">יש לכם?</b></div>
-  </section>
-
-  <!-- ===================== STORIES — when planning meets real life ===================== -->
-  <section class="slide stories" id="stories" data-mood="0">
-    <div class="head rise" style="--d:0">
-      <h1>כשתכנון פוגש מציאות</h1>
-      <p>ארבעה סיפורים מהמשרד</p>
-    </div>
-    <div class="stories-row">
-      <div class="story glass rise" style="--d:.3"><div class="who">רחל</div><div class="tag">הבעיה</div><div class="prob">ביטוח מנהלים יקר</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">חיסכון של עשרות אלפי שקלים</div></div>
-      <div class="story glass rise" style="--d:.45"><div class="who">חגית</div><div class="tag">הבעיה</div><div class="prob">המשפחה לא הייתה מכוסה במקרה פטירה</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">ביטחון מלא למשפחה</div></div>
-      <div class="story glass rise" style="--d:.6"><div class="who">שוש</div><div class="tag">הבעיה</div><div class="prob">מיסוי כבד בפרישה</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">45,000 ₪ שנשארו אצלה</div></div>
-      <div class="story glass rise" style="--d:.75"><div class="who">ניר</div><div class="tag">הבעיה</div><div class="prob">שילם על ביטוח שלא היה צריך</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">יותר נטו בכל חודש</div></div>
-    </div>
-    <div class="punch">איך עשינו את זה? <b>על זה בדיוק נדבר בפגישה.</b></div>
-  </section>
-
-  <!-- ===================== SLIDE 3 ===================== -->
-  <section class="slide s3" id="checks" data-mood="2">
-    <div class="pool" id="pool"></div>
-    <div class="beam" id="beam"></div>
-    <div class="head rise" style="--d:0">
-      <h1 class="grad-text">המתנה שאתם לוקחים הביתה</h1>
-      <p>שלוש בדיקות שתוכלו להתחיל כבר בבית</p>
-    </div>
-    <div class="checks">
-      <div class="check"><div class="num">01</div><div class="q">תכירו את התוכנית הפנסיונית שלכם, ומי המוטבים שלכם</div></div>
-      <div class="check"><div class="num">02</div><div class="q">לכסף שלכם יש אסטרטגיה?</div></div>
-      <div class="check"><div class="num">03</div><div class="q">מה מגן עליכם אם החיים משתנים?</div></div>
-    </div>
   </section>
 
   <!-- ===================== SLIDE 4 ===================== -->
@@ -948,6 +982,18 @@ let cur = 0, step = 0;
 
 const $ = id => document.getElementById(id);
 
+// DNA slide: draw a double helix that drifts sideways
+(function buildHelix() {
+  const svg = $('helix'), ns = 'http://www.w3.org/2000/svg', W = 1800, A = 30, mid = 45, per = 200;
+  let a = '', b = '', rungs = '';
+  for (let x = 0; x <= W; x += 5) {
+    const t = x / per * Math.PI * 2, ya = mid + A * Math.sin(t), yb = mid - A * Math.sin(t);
+    a += (x ? 'L' : 'M') + x + ' ' + ya.toFixed(1); b += (x ? 'L' : 'M') + x + ' ' + yb.toFixed(1);
+    if (x % 25 === 0) rungs += `<line x1="${x}" y1="${ya.toFixed(1)}" x2="${x}" y2="${yb.toFixed(1)}"/>`;
+  }
+  svg.innerHTML = `<g>${rungs}<path class="a" d="${a}"/><path class="b" d="${b}"/></g>`;
+})();
+
 // counters: animate a number up to data-to
 function countUp(el, ms = 2000) {
   const to = +el.dataset.to, t0 = performance.now();
@@ -982,36 +1028,12 @@ const resetCompare = id => () => {
   sec.querySelector('.diff').classList.remove('on'); sec.querySelectorAll('.count').forEach(resetCount);
 };
 
-// stories: reveal each result
-const storyCards = $('stories').querySelectorAll('.story');
-const showStory = i => () => storyCards[i].classList.add('on');
-
 const punch = id => () => $(id).querySelector('.punch').classList.add('on');
 
 // slide 2: family orbit
 const s2 = $('orbit');
 const lines = s2.querySelectorAll('.ln'), nodes = s2.querySelectorAll('.node');
 const lightNode = i => () => { lines[i].classList.add('on'); nodes[i].classList.add('on'); };
-
-// slide 3: the beam
-const s3 = $('checks');
-const checks = s3.querySelectorAll('.check'), beam = document.getElementById('beam'), pool = document.getElementById('pool');
-const SRC = { x: -60, y: -120 };
-function lightCheck(i) {
-  return () => {
-    checks.forEach((c, j) => { c.classList.toggle('lit', j === i); c.classList.toggle('past', j < i); });
-    const c = checks[i];
-    const y = 270 + c.offsetTop + c.offsetHeight / 2, x = 800;
-    const dx = x - SRC.x, dy = y - SRC.y;
-    beam.style.width = (Math.hypot(dx, dy) + 260) + 'px';
-    beam.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
-    beam.classList.add('on');
-    pool.style.top = y + 'px'; pool.classList.add('on');
-  };
-}
-function aimBeamIdle() {
-  beam.style.width = '0px'; beam.style.transform = 'rotate(0.6rad)';
-}
 
 // each click first plays the slide's steps, then moves on (keyed by slide id)
 const steps = {
@@ -1022,11 +1044,11 @@ const steps = {
   compare: [growRow(0), diffRow(0), growRow(1), diffRow(1)],
   questions: [punch('questions')],
   players: [() => $('playersRow').classList.add('focus'), punch('players')],
+  dna: [0, 1, 2, 3].map(i => () => $('dna').querySelectorAll('.dna-card')[i].classList.add('lit'))
+    .concat(() => { $('partner').classList.add('on'); countUp($('partner').querySelector('.count'), 1600); }),
   products: [punch('products')],
-  orbit: [lightNode(0), lightNode(1), lightNode(2), lightNode(3),
+  orbit: [lightNode(0), lightNode(1), lightNode(2), lightNode(3), lightNode(4),
       () => { $('ring').classList.add('on'); $('summary').classList.add('on'); }],
-  stories: [showStory(0), showStory(1), showStory(2), showStory(3), punch('stories')],
-  checks: [lightCheck(0), lightCheck(1), lightCheck(2)],
 };
 const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
@@ -1038,10 +1060,9 @@ const resets = {
   }),
   questions: () => clearPunch('questions'),
   players: () => { $('playersRow').classList.remove('focus'); clearPunch('players'); },
+  dna: () => { $('dna').querySelectorAll('.dna-card').forEach(c => c.classList.remove('lit')); $('partner').classList.remove('on'); resetCount($('partner').querySelector('.count')); },
   products: () => clearPunch('products'),
   orbit: () => s2.querySelectorAll('.on').forEach(e => e.classList.remove('on')),
-  stories: () => { storyCards.forEach(c => c.classList.remove('on')); clearPunch('stories'); },
-  checks: () => { checks.forEach(c => c.classList.remove('lit', 'past')); beam.classList.remove('on'); pool.classList.remove('on'); aimBeamIdle(); },
 };
 
 // play the current slide's steps up to (not including) step n
@@ -1124,7 +1145,6 @@ addEventListener('mousemove', () => {
 });
 
 /* deep link: index.html#3 opens slide 3 */
-aimBeamIdle();
 go(Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)));
 </script>
 </body>
