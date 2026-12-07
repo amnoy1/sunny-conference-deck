@@ -485,12 +485,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 ============================================================ */
 .dna .head h1 { font-size: 76px; }
 .dna .head h1 .en { direction: ltr; unicode-bidi: isolate; }
-.helix { position: absolute; left: 0; top: 200px; width: 1600px; height: 90px; overflow: visible; opacity: .55; }
-.helix path { fill: none; stroke-width: 2.2; }
-.helix .a { stroke: #9CC3FF; } .helix .b { stroke: rgba(227,32,63,.8); }
-.helix line { stroke: rgba(156,195,255,.28); stroke-width: 1.5; }
-.helix g { animation: helixFlow 14s linear infinite; }
-@keyframes helixFlow { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+.helix { position: absolute; left: 0; top: 185px; width: 1600px; height: 120px; opacity: .8; }
 .dna-row { position: absolute; top: 320px; left: 90px; right: 90px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
 .dna-card {
   padding: 34px 26px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;
@@ -499,7 +494,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 }
 .dna-card .badge { width: 76px; height: 76px; border-radius: 22px; }
 .dna-card .badge svg { width: 38px; height: 38px; }
-.dna-card h3 { font-size: 34px; line-height: 1.15; }
+.dna-card h3 { font-size: 30px; line-height: 1.15; }
 .dna-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
 .partner {
   position: absolute; left: 190px; right: 190px; top: 600px; padding: 30px 44px; display: flex; align-items: center; gap: 40px;
@@ -665,7 +660,7 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     <div class="head rise" style="--d:0">
       <h1><span class="en grad-text">Family in DNA</span></h1>
     </div>
-    <svg class="helix rise" style="--d:.2" id="helix" viewBox="0 0 1600 90" aria-hidden="true"></svg>
+    <canvas class="helix rise" style="--d:.2" id="helix" aria-hidden="true"></canvas>
     <div class="dna-row">
       <div class="dna-card glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>פתרונות של סוכנות בוטיק</h3></div>
       <div class="dna-card glass rise" style="--d:.4"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M12 17.5s-2-1.2-2-2.6a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.4-2 2.6-2 2.6z"/></svg></div><h3>יחס אישי</h3></div>
@@ -982,16 +977,48 @@ let cur = 0, step = 0;
 
 const $ = id => document.getElementById(id);
 
-// DNA slide: draw a double helix that drifts sideways
-(function buildHelix() {
-  const svg = $('helix'), ns = 'http://www.w3.org/2000/svg', W = 1800, A = 30, mid = 45, per = 200;
-  let a = '', b = '', rungs = '';
-  for (let x = 0; x <= W; x += 5) {
-    const t = x / per * Math.PI * 2, ya = mid + A * Math.sin(t), yb = mid - A * Math.sin(t);
-    a += (x ? 'L' : 'M') + x + ' ' + ya.toFixed(1); b += (x ? 'L' : 'M') + x + ' ' + yb.toFixed(1);
-    if (x % 25 === 0) rungs += `<line x1="${x}" y1="${ya.toFixed(1)}" x2="${x}" y2="${yb.toFixed(1)}"/>`;
+// DNA slide: a double helix that turns around its own axis in 3D
+(function helix3D() {
+  const cv = $('helix'), ctx = cv.getContext('2d'), sec = $('dna');
+  const W = 1600, H = 120, mid = H / 2, A = 38, per = 230, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+  const BLUE = [156, 195, 255], RED = [227, 32, 63];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let phase = 0, last = performance.now();
+  function strand(off, col, front) {
+    // draw one strand in short pieces; depth (cos) sets width and brightness
+    for (let x = 0; x < W; x += 4) {
+      const t1 = x / per * Math.PI * 2 + phase + off, t2 = (x + 4) / per * Math.PI * 2 + phase + off;
+      const z = Math.cos((t1 + t2) / 2);
+      if ((z >= 0) !== front) continue;
+      ctx.strokeStyle = rgba(col, .25 + .75 * (z + 1) / 2);
+      ctx.lineWidth = 1.2 + 2.6 * (z + 1) / 2;
+      ctx.beginPath(); ctx.moveTo(x, mid + A * Math.sin(t1)); ctx.lineTo(x + 4, mid + A * Math.sin(t2)); ctx.stroke();
+    }
   }
-  svg.innerHTML = `<g>${rungs}<path class="a" d="${a}"/><path class="b" d="${b}"/></g>`;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    if (sec.classList.contains('visible')) {
+      phase += dt * 1.1;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      strand(0, BLUE, false); strand(Math.PI, RED, false);
+      // rungs between the strands, brighter when they face us
+      for (let x = 10; x < W; x += 26) {
+        const t = x / per * Math.PI * 2 + phase, ya = mid + A * Math.sin(t), yb = mid + A * Math.sin(t + Math.PI);
+        const face = Math.abs(Math.cos(t));
+        ctx.strokeStyle = rgba(BLUE, .08 + .25 * (1 - face)); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x, ya); ctx.lineTo(x, yb); ctx.stroke();
+        [[ya, Math.cos(t), BLUE], [yb, Math.cos(t + Math.PI), RED]].forEach(([y, z, c]) => {
+          ctx.fillStyle = rgba(c, .3 + .7 * (z + 1) / 2);
+          ctx.beginPath(); ctx.arc(x, y, 1.8 + 2.6 * (z + 1) / 2, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      strand(0, BLUE, true); strand(Math.PI, RED, true);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
 // counters: animate a number up to data-to
