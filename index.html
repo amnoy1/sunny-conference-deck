@@ -286,6 +286,229 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .greet .flames i:nth-child(3n) { animation-delay: .9s; }
 @keyframes flick { 0%,100% { transform: scaleY(1) translateY(0); opacity: 1; } 50% { transform: scaleY(1.25) translateY(-2px); opacity: .85; } }
 
+/* ============================================================
+   SHARED — glass cards, icon badges, punch lines
+============================================================ */
+.glass {
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 60%);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+.badge {
+  flex: 0 0 58px; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--blue-2), var(--blue)); box-shadow: 0 0 24px rgba(47,111,214,.6);
+}
+.badge svg { width: 30px; height: 30px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.punch {
+  position: absolute; left: 0; right: 0; text-align: center; font-size: 40px; font-weight: 500;
+  opacity: 0; transform: translateY(16px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+.punch.on { opacity: 1; transform: none; }
+.punch b { font-weight: 900; }
+.punch .red { color: var(--red); text-shadow: 0 0 30px rgba(227,32,63,.5); }
+
+/* ============================================================
+   AGENDA — the evening's programme
+============================================================ */
+.agenda-line {
+  position: absolute; top: 366px; left: 190px; right: 190px; height: 2px;
+  background: linear-gradient(270deg, var(--light), #fff 50%, var(--light));
+  box-shadow: 0 0 16px rgba(156,195,255,.8);
+  transform: scaleX(0); transform-origin: right; transition: transform 2.2s var(--ease) .3s;
+}
+.slide.visible .agenda-line { transform: scaleX(1); }
+.agenda-track { position: absolute; top: 320px; left: 50px; right: 50px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.stop { text-align: center; padding: 0 6px; }
+.stop .pt {
+  position: relative; width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 26px;
+  display: grid; place-items: center; font-size: 40px; font-weight: 900; color: #fff;
+  background: linear-gradient(140deg, var(--blue-2), var(--blue));
+  box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 34px rgba(47,111,214,.7);
+}
+.stop.me .pt { background: radial-gradient(circle at 50% 38%, #ffffff 0%, #cfe1ff 25%, #4d86e6 60%, #1A4A9A 100%); color: #06204d; box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 60px rgba(156,195,255,.9); }
+.stop.me .pt::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(156,195,255,.7); animation: ripple 3.5s ease-out infinite; }
+.stop.light .pt { background: radial-gradient(circle at 50% 80%, rgba(255,179,87,.35), rgba(8,22,56,.95) 70%); box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 40px rgba(255,170,80,.45); }
+.stop .flames { display: flex; gap: 6px; direction: ltr; }
+.stop .flames i {
+  width: 8px; height: 15px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff 0%, #ffd27a 40%, #ff8a3d 75%, transparent 100%);
+  box-shadow: 0 0 12px #ffb357; animation: flick 1.6s ease-in-out infinite;
+}
+.stop .flames i:nth-child(2n) { animation-delay: .4s; }
+.stop .flames i:nth-child(3n) { animation-delay: .9s; }
+.stop h3 { font-size: 28px; line-height: 1.15; }
+.stop .role { font-size: 16.5px; font-weight: 300; color: var(--muted); margin-top: 8px; line-height: 1.4; min-height: 46px; }
+.stop .topic { font-size: 21px; font-weight: 500; margin-top: 16px; line-height: 1.35; padding-top: 16px; border-top: 1px solid rgba(156,195,255,.25); }
+.stop .tag {
+  display: inline-block; margin-top: 14px; padding: 6px 16px; border-radius: 999px; font-size: 17px; font-weight: 700;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+}
+.stop.light .tag { border-color: rgba(255,190,120,.6); color: #ffd9a8; }
+.agenda .foot { position: absolute; bottom: 70px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 300; color: var(--muted); }
+
+/* ============================================================
+   WHY — why this work chose me
+============================================================ */
+.why .lead { position: absolute; top: 200px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 300; line-height: 1.2; }
+.why .lead b { font-weight: 900; }
+.path { position: absolute; top: 380px; left: 120px; right: 120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; }
+.path-line {
+  position: absolute; top: 379px; left: 300px; right: 300px; height: 2px;
+  background: linear-gradient(270deg, var(--light), #fff 50%, var(--light)); box-shadow: 0 0 16px rgba(156,195,255,.8);
+  transform: scaleX(0); transform-origin: right; transition: transform 1.2s var(--ease);
+}
+.path-card {
+  position: relative; padding: 0 30px 34px; text-align: center; min-height: 300px;
+  opacity: .12; filter: blur(2px); transform: translateY(14px);
+  transition: opacity 1.1s var(--ease), filter 1.1s var(--ease), transform 1.1s var(--ease), box-shadow 1.1s;
+}
+.path-card .badge { width: 92px; height: 92px; border-radius: 50%; margin: -46px auto 26px; box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 34px rgba(47,111,214,.7); }
+.path-card .badge svg { width: 42px; height: 42px; }
+.path-card p { font-size: 31px; font-weight: 500; line-height: 1.35; }
+.path-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
+.path-card:last-child.lit .badge { background: linear-gradient(140deg, var(--red), #a3122b); box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 40px rgba(227,32,63,.7); }
+
+/* ============================================================
+   ME — who is Sunny
+============================================================ */
+.me-grid { position: absolute; top: 250px; left: 110px; right: 110px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.me-card { padding: 26px 26px; display: flex; gap: 20px; align-items: center; min-height: 150px; }
+.me-card h3 { font-size: 27px; line-height: 1.2; }
+.me-card p { font-size: 19px; font-weight: 300; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.me .personal { position: absolute; bottom: 92px; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 300; }
+.me .personal .heart { color: var(--red); text-shadow: 0 0 20px rgba(227,32,63,.6); }
+
+/* ============================================================
+   NUMBER — half a percent
+============================================================ */
+.number .head h1 { font-size: 84px; font-weight: 900; }
+.bars { position: absolute; left: 170px; width: 560px; bottom: 150px; height: 470px; display: flex; align-items: flex-end; justify-content: space-around; }
+.bar-col { width: 190px; display: flex; flex-direction: column; align-items: center; }
+.bar-val { font-size: 34px; font-weight: 800; margin-bottom: 14px; opacity: 0; transition: opacity .8s ease .3s; direction: ltr; white-space: nowrap; }
+.bar {
+  width: 150px; height: 0; border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(180deg, #cfe1ff 0%, var(--blue-2) 35%, var(--blue) 100%);
+  box-shadow: 0 0 50px rgba(120,170,255,.45); transition: height 2.2s var(--ease);
+}
+.bar.b2 { background: linear-gradient(180deg, rgba(207,225,255,.55) 0%, rgba(47,111,214,.55) 35%, rgba(26,74,154,.6) 100%); box-shadow: none; }
+.bar-lbl { font-size: 23px; font-weight: 500; margin-top: 16px; color: var(--muted); text-align: center; }
+.bar-lbl b { color: #fff; font-weight: 800; font-size: 30px; display: block; }
+.bars.on .bar-val { opacity: 1; }
+.diff {
+  position: absolute; right: 170px; top: 360px; width: 600px; text-align: center; padding: 40px 30px;
+  opacity: 0; transform: scale(.9); transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+}
+.diff.on { opacity: 1; transform: none; }
+.diff .lbl { font-size: 26px; font-weight: 300; color: var(--muted); }
+.diff .big { white-space: nowrap; font-size: 96px; font-weight: 900; line-height: 1.05; margin: 10px 0; color: #fff; text-shadow: 0 0 50px rgba(227,32,63,.55); direction: ltr; }
+.diff .big .cur { color: var(--red); }
+.diff .sub { font-size: 26px; font-weight: 500; }
+.number .deposit { position: absolute; right: 170px; top: 280px; width: 600px; text-align: center; font-size: 26px; font-weight: 300; color: var(--muted); }
+.number .deposit b { color: #fff; font-weight: 800; }
+.footnote { position: absolute; bottom: 44px; line-height: 1.5; left: 0; right: 0; text-align: center; font-size: 16px; font-weight: 300; color: rgba(238,244,255,.45); }
+
+/* ============================================================
+   COMPARE — two deposit examples on one slide
+============================================================ */
+.cmp-row { position: absolute; left: 110px; right: 110px; transition: opacity 1s var(--ease), filter 1s var(--ease); }
+.cmp-row.r1 { top: 205px; }
+.cmp-row.r2 { top: 495px; opacity: .18; filter: blur(2px); }
+.cmp-row.r2.on { opacity: 1; filter: none; }
+.cmp-title { font-size: 28px; font-weight: 300; margin-bottom: 18px; }
+.cmp-title b { font-weight: 800; }
+.cmp-title .tot { color: var(--muted); font-size: 22px; margin-right: 14px; }
+.cmp-body { display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: center; }
+.hb { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 20px; height: 64px; }
+.hb-lbl { font-size: 21px; color: var(--muted); }
+.hb-lbl b { color: #fff; font-size: 27px; font-weight: 800; margin-left: 8px; }
+.hb-track { position: relative; height: 46px; }
+.hb-fill {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 0; border-radius: 8px 23px 23px 8px;
+  background: linear-gradient(270deg, var(--blue) 0%, var(--blue-2) 65%, #cfe1ff 100%);
+  box-shadow: 0 0 36px rgba(120,170,255,.45); transition: width 2s var(--ease);
+}
+.hb.bank .hb-fill { background: linear-gradient(270deg, rgba(26,74,154,.65), rgba(47,111,214,.6) 65%, rgba(207,225,255,.6)); box-shadow: none; }
+.hb-val {
+  position: absolute; top: 50%; transform: translateY(-50%); margin-right: 18px; white-space: nowrap; direction: ltr;
+  font-size: 28px; font-weight: 800; opacity: 0; transition: opacity .8s ease .4s, right 2s var(--ease);
+}
+.cmp-row.grown .hb-val { opacity: 1; }
+.cmp-diff { padding: 22px 26px; text-align: center; opacity: 0; transform: scale(.92); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+.cmp-diff.on { opacity: 1; transform: none; }
+.cmp-diff .lbl { font-size: 22px; font-weight: 300; color: var(--muted); }
+.cmp-diff .big { font-size: 66px; font-weight: 900; line-height: 1.1; white-space: nowrap; direction: ltr; text-shadow: 0 0 40px rgba(227,32,63,.5); }
+.cmp-diff .big .cur { color: var(--red); }
+
+/* ============================================================
+   QUESTIONS — the questions Sunny asks
+============================================================ */
+.q-core {
+  position: absolute; left: 800px; top: 505px; width: 170px; height: 170px; margin: -85px 0 0 -85px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #cfe1ff 18%, #4d86e6 48%, #1A4A9A 72%, rgba(26,74,154,0) 100%);
+  box-shadow: 0 0 80px rgba(120,170,255,.55), 0 0 160px rgba(47,111,214,.4);
+  font-size: 96px; font-weight: 900; color: #06204d; animation: breathe 5s ease-in-out infinite;
+}
+.q-core::before, .q-core::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(156,195,255,.6); animation: ripple 4s ease-out infinite; }
+.q-core::after { animation-delay: 2s; }
+.bubble {
+  position: absolute; width: 360px; margin-left: -180px; margin-top: -45px; padding: 18px 24px;
+  text-align: center; font-size: 23px; font-weight: 500; line-height: 1.35;
+}
+.bubble.rise { transform: translateY(26px) scale(.92); }
+.slide.visible .bubble.rise { transform: none; animation: float 7s ease-in-out 2s infinite; }
+.bubble:nth-of-type(2n) { animation-duration: 8s !important; }
+.questions .punch { top: 815px; font-size: 42px; }
+
+/* ============================================================
+   PLAYERS — who manages your money
+============================================================ */
+.players-row { position: absolute; top: 250px; left: 70px; right: 70px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.player { padding: 30px 24px; min-height: 380px; display: flex; flex-direction: column; gap: 18px; transition: opacity 1s var(--ease), filter 1s var(--ease), transform 1s var(--ease), box-shadow 1s; }
+.player h3 { font-size: 27px; line-height: 1.2; }
+.player p { font-size: 20px; font-weight: 300; color: var(--muted); line-height: 1.45; }
+.player.pro { border-color: rgba(156,195,255,.5); }
+.player.pro .badge { background: linear-gradient(140deg, var(--red), #a3122b); box-shadow: 0 0 24px rgba(227,32,63,.6); }
+.players-row.focus .player:not(.pro) { opacity: .28; filter: blur(1.5px); }
+.players-row.focus .player.pro { transform: scale(1.07); box-shadow: 0 24px 60px rgba(0,0,0,.35), 0 0 80px rgba(120,170,255,.45); }
+.players-row.focus .player.pro p { color: #fff; }
+.players .punch { top: 715px; }
+
+/* ============================================================
+   PRODUCTS — three names that sound alike
+============================================================ */
+.orbs { position: absolute; top: 230px; left: 0; right: 0; display: flex; justify-content: center; gap: 90px; }
+.orb {
+  width: 260px; height: 260px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  font-size: 34px; font-weight: 900; line-height: 1.1; color: #06204d;
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #cfe1ff 22%, #5d91ea 55%, #1A4A9A 80%, rgba(26,74,154,0) 100%);
+  box-shadow: 0 0 70px rgba(120,170,255,.45);
+}
+.orb.rise { transform: translateY(26px) scale(.85); }
+.slide.visible .orb.rise { transform: none; animation: float 6s ease-in-out 2s infinite; }
+.orbs .orb:nth-child(2) { animation-delay: 2.8s !important; }
+.chips { position: absolute; top: 560px; left: 100px; right: 100px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 22px; }
+.chip { padding: 16px 28px; font-size: 24px; font-weight: 500; border-radius: 999px; }
+.chip .qm { color: var(--red); font-weight: 900; margin-right: 6px; }
+.products .punch { top: 760px; font-size: 48px; }
+
+/* ============================================================
+   STORIES — when planning meets real life
+============================================================ */
+.stories-row { position: absolute; top: 240px; left: 80px; right: 80px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.story { padding: 30px 28px; min-height: 400px; display: flex; flex-direction: column; }
+.story .who { font-size: 44px; font-weight: 900; }
+.story .tag { font-size: 16px; letter-spacing: .2em; color: var(--light); font-weight: 500; margin-top: 22px; }
+.story .prob { font-size: 26px; font-weight: 500; margin-top: 6px; line-height: 1.3; }
+.story .arrow { margin: 22px 0 4px; height: 40px; width: 2px; background: linear-gradient(180deg, var(--light), transparent); align-self: flex-start; margin-right: 10px; opacity: 0; transition: opacity .8s ease; }
+.story .tag.res, .story .res-txt { opacity: 0; transform: translateY(10px); transition: opacity 1s var(--ease) .2s, transform 1s var(--ease) .2s; }
+.story .res-txt { font-size: 30px; font-weight: 800; margin-top: 6px; line-height: 1.25; text-shadow: 0 0 30px rgba(156,195,255,.5); }
+.story.on { box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 50px rgba(120,170,255,.28); }
+.story.on .arrow, .story.on .tag.res, .story.on .res-txt { opacity: 1; transform: none; }
+.stories .punch { top: 720px; }
+
 /* full-screen QR for the room */
 .qr-zoom {
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
@@ -307,6 +530,17 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .dot.active { width: 26px; border-radius: 6px; background: #fff; }
 .hint { position: fixed; bottom: 16px; right: 22px; font-size: 13px; color: rgba(238,244,255,.5); z-index: 20; transition: opacity 1s; }
 .hint.gone { opacity: 0; }
+.navbtn {
+  position: fixed; top: 50%; margin-top: -28px; width: 56px; height: 56px; border-radius: 50%; z-index: 25;
+  display: grid; place-items: center; cursor: pointer; opacity: .35; transition: opacity .3s;
+  background: rgba(8,22,56,.55); border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.navbtn:hover { opacity: 1; }
+.navbtn svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#navPrev { right: 18px; }
+#navNext { left: 18px; }
+body.idle .navbtn { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -339,11 +573,42 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
     </div>
   </section>
 
-  <!-- ===================== SLIDE 2 ===================== -->
-  <section class="slide s2" data-mood="1">
+  <!-- ===================== AGENDA — the evening ===================== -->
+  <section class="slide agenda" id="agenda" data-mood="0">
     <div class="head rise" style="--d:0">
-      <h1>מה אנחנו עושים עבורכם?</h1>
-      <p>אנחנו מסתכלים על התמונה הכלכלית והביטוחית של המשפחה כולה</p>
+      <h1>מה מחכה לנו היום:</h1>
+      <p>נר שישי של חנוכה · משרדי פרופיט, פתח תקווה</p>
+    </div>
+    <div class="agenda-line"></div>
+    <div class="agenda-track">
+      <div class="stop me rise" style="--d:.5"><div class="pt">1</div><h3>סאני זמיר</h3><div class="role">מנכ"לית פמילי אין, מתכננת פיננסית בכירה</div><div class="topic">מי מנהל את העתיד הפיננסי שלכם?</div></div>
+      <div class="stop rise" style="--d:.75"><div class="pt">2</div><h3>אמיר כהנוביץ</h3><div class="role">משנה למנכ"ל והכלכלן הראשי של קבוצת פרופיט</div><div class="topic">השקעות במצבי קיצון</div></div>
+      <div class="stop light rise" style="--d:1.0"><div class="pt"><div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>הדלקת נר שישי</h3><div class="role">באווירת החג, עם הפסקה וכיבוד</div><div class="tag">כרבע שעה</div></div>
+      <div class="stop rise" style="--d:1.25"><div class="pt">3</div><h3>ירון דוויק</h3><div class="role">משנה למנכ"ל קבוצת פרופיט</div><div class="topic">איך להגדיל את הפנסיה שלך</div></div>
+      <div class="stop rise" style="--d:1.5"><div class="pt">4</div><h3>כוכבית ארנון</h3><div class="role">מרצה ומנכ"לית חברת ייעוץ <bdi>CX</bdi></div><div class="topic">כלים פרקטיים ב-<bdi>AI</bdi> לבעלי עסקים</div></div>
+      <div class="stop rise" style="--d:1.75"><div class="pt">5</div><h3>ורד חורי</h3><div class="role">מנכ"לית <bdi>Ewise</bdi></div><div class="topic">חיבורים עסקיים בלינקדאין</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY — why this work chose me ===================== -->
+  <section class="slide why" id="why" data-mood="0">
+    <div class="head rise" style="--d:0">
+      <h1>למה העיסוק הזה בחר בי?</h1>
+    </div>
+    <div class="lead rise" style="--d:.5">חיפשתי עבודה זמנית, <b class="grad-text">מצאתי שליחות לחיים.</b></div>
+    <div class="path-line" id="pathLine"></div>
+    <div class="path">
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><p>משבר כלכלי משפחתי הפך לנקודת מפנה</p></div>
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><p>העזרה למשפחה גילתה לי את הכוח שבתכנון ובקבלת החלטות</p></div>
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לעזור למשפחות לבנות עתיד כלכלי בטוח יותר</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== ORBIT — Family In, the family at the centre ===================== -->
+  <section class="slide s2" id="orbit" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1>פמילי אין: <span class="grad-text">המשפחה שלכם במרכז</span></h1>
+      <p>סוכנות בוטיק שרואה את התמונה הכלכלית והביטוחית של המשפחה כולה</p>
     </div>
 
     <svg class="orbit-svg" viewBox="0 0 1600 900" aria-hidden="true">
@@ -383,11 +648,107 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
       <div><h3>רגעי האמת</h3><p>תביעות ומימוש זכויות, כולל תאונות אישיות וסיעוד</p></div>
     </div>
 
-    <div class="summary" id="summary">חשוב לנו שתבינו <b>מה יש לכם</b>, ושתדעו <b>למי לפנות כשצריך</b>.</div>
+    <div class="summary" id="summary">שאלה שתשאלו את עצמכם: <b>האם יש לכם מישהו שרואה את התמונה המלאה?</b></div>
+  </section>
+
+  <!-- ===================== COMPARE — two deposit examples ===================== -->
+  <section class="slide compare" id="compare" data-mood="4">
+    <div class="head rise" style="--d:0; top:50px">
+      <h1 class="grad-text">כמה עלולים להפסיד בהיעדר מתכנן פיננסי בתמונה?</h1>
+    </div>
+    <div class="cmp-row r1">
+      <div class="cmp-title"><b>500,000 ₪</b> סכום התחלתי, ל-<b>20 שנה</b></div>
+      <div class="cmp-body">
+        <div>
+          <div class="hb"><div class="hb-lbl"><b>7.2%</b>מסלול כללי*</div><div class="hb-track"><div class="hb-fill" data-w="227"></div><div class="hb-val" data-w="227"><span class="count" data-to="2008472">0</span> ₪</div></div></div>
+          <div class="hb bank"><div class="hb-lbl"><b>4%</b>פיקדון בבנק*</div><div class="hb-track"><div class="hb-fill" data-w="124"></div><div class="hb-val" data-w="124"><span class="count" data-to="1095562">0</span> ₪</div></div></div>
+        </div>
+        <div class="cmp-diff glass"><div class="lbl">ההפרש</div><div class="big"><span class="count" data-to="912910">0</span> <span class="cur">₪</span></div></div>
+      </div>
+    </div>
+    <div class="cmp-row r2">
+      <div class="cmp-title"><b>500,000 ₪</b> בהתחלה + <b>5,000 ₪</b> בחודש, ל-<b>20 שנה</b><span class="tot">סה"כ הופקדו 1,700,000 ₪</span></div>
+      <div class="cmp-body">
+        <div>
+          <div class="hb"><div class="hb-lbl"><b>7.2%</b>מסלול כללי*</div><div class="hb-track"><div class="hb-fill" data-w="520"></div><div class="hb-val" data-w="520"><span class="count" data-to="4604516">0</span> ₪</div></div></div>
+          <div class="hb bank"><div class="hb-lbl"><b>4%</b>פיקדון בבנק*</div><div class="hb-track"><div class="hb-fill" data-w="329"></div><div class="hb-val" data-w="329"><span class="count" data-to="2914770">0</span> ₪</div></div></div>
+        </div>
+        <div class="cmp-diff glass"><div class="lbl">ההפרש</div><div class="big"><span class="count" data-to="1689745">0</span> <span class="cur">₪</span></div></div>
+      </div>
+    </div>
+    <div class="footnote">* תשואה ממוצעת לשנה: מסלול כללי ב-27 השנים האחרונות, פיקדון בבנק 4%. ריבית דריבית, לפני מס ודמי ניהול.<br>המחשה בלבד. תשואת עבר אינה מעידה על תשואה בעתיד, ואין לראות בכך המלצה.</div>
+  </section>
+
+  <!-- ===================== QUESTIONS — the questions Sunny asks ===================== -->
+  <section class="slide questions" id="questions" data-mood="2">
+    <div class="head rise" style="--d:0">
+      <h1>השאלות שאני שואלת בתכנון פרישה</h1>
+      <p>ואלה רק חלק מהן</p>
+    </div>
+    <div class="q-core rise" style="--d:.2">?</div>
+    <div class="bubble glass rise" style="left:800px; top:250px; --d:.5">כמה כסף תצטרכו בחודש, <b>נטו</b>?</div>
+    <div class="bubble glass rise" style="left:1250px; top:340px; --d:.75">מה קורה, כלכלית ומשפטית, אם אחד מבני הזוג נפטר?</div>
+    <div class="bubble glass rise" style="left:350px; top:340px; --d:1.0">איך נכון למשוך את הכספים מבחינת מס?</div>
+    <div class="bubble glass rise" style="left:1300px; top:560px; --d:1.25">תוכלו לעזור לילדים ולקרובים?</div>
+    <div class="bubble glass rise" style="left:300px; top:560px; --d:1.5">איך מנהלים את ההון שנצבר?</div>
+    <div class="bubble glass rise" style="left:1120px; top:735px; --d:1.75">איזו רמת סיכון באמת מתאימה לכם?</div>
+    <div class="bubble glass rise" style="left:480px; top:735px; --d:2.0">ליהנות מהכסף עכשיו, או לשמור אותו למשפחה?</div>
+    <div class="punch">על כמה מהן <b>יש לכם תשובה</b> היום?</div>
+  </section>
+
+  <!-- ===================== PLAYERS — who manages your money ===================== -->
+  <section class="slide players" id="players" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1>מי מנהל לכם את הכסף?</h1>
+      <p>בשוק הפנסיוני יש כמה סוגים של אנשי מקצוע. כדאי לדעת מי עומד מולכם</p>
+    </div>
+    <div class="players-row" id="playersRow">
+      <div class="player glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></div><h3>מנהלי הסדרים</h3><p>עובדים מול המעסיק, ומשרתים קודם כל אותו</p></div>
+      <div class="player glass rise" style="--d:.45"><div class="badge"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>עבודה ישירה</h3><p>מוקד טלפוני, ואין מי שמעדכן אתכם לאורך השנים</p></div>
+      <div class="player glass rise" style="--d:.6"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><h3>סוכן ביטוח עצמאי</h3><p>לרוב עובד מול מספר מצומצם של גופים</p></div>
+      <div class="player glass rise" style="--d:.75"><div class="badge"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>משפיעני רשת</h3><p>תוכן בלי רישיון פנסיוני, ולפעמים מטעה</p></div>
+      <div class="player glass pro rise" style="--d:.9"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></div><h3>מתכנן פיננסי פנסיוני בעל רישיון</h3><p>רישיון כפול, עבודה מול כל הגופים בשוק, וליווי לאורך שנים</p></div>
+    </div>
+    <div class="punch">השאלה היא לא רק <b>מה</b> יש לכם, אלא <b>מי</b> דואג לזה.</div>
+  </section>
+
+  <!-- ===================== PRODUCTS — three names that sound alike ===================== -->
+  <section class="slide products" id="products" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1>נשמע אותו דבר. זה לא.</h1>
+      <p>שלושה מוצרים, והבדלים שיכולים להגיע למאות אלפי שקלים</p>
+    </div>
+    <div class="orbs">
+      <div class="orb rise" style="--d:.3">קרן<br>פנסיה</div>
+      <div class="orb rise" style="--d:.5">ביטוח<br>מנהלים</div>
+      <div class="orb rise" style="--d:.7">קופת<br>גמל</div>
+    </div>
+    <div class="chips">
+      <div class="chip glass rise" style="--d:1.0">איך מחושבת הקצבה<span class="qm">?</span></div>
+      <div class="chip glass rise" style="--d:1.15">מה קורה אם לא תוכלו לעבוד<span class="qm">?</span></div>
+      <div class="chip glass rise" style="--d:1.3">מה תקבל המשפחה אם יקרה משהו<span class="qm">?</span></div>
+      <div class="chip glass rise" style="--d:1.45">יש בו הגנה ביטוחית מובנית<span class="qm">?</span></div>
+    </div>
+    <div class="punch">ומה <b class="red">יש לכם?</b></div>
+  </section>
+
+  <!-- ===================== STORIES — when planning meets real life ===================== -->
+  <section class="slide stories" id="stories" data-mood="0">
+    <div class="head rise" style="--d:0">
+      <h1>כשתכנון פוגש מציאות</h1>
+      <p>ארבעה סיפורים מהמשרד</p>
+    </div>
+    <div class="stories-row">
+      <div class="story glass rise" style="--d:.3"><div class="who">רחל</div><div class="tag">הבעיה</div><div class="prob">ביטוח מנהלים יקר</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">חיסכון של עשרות אלפי שקלים</div></div>
+      <div class="story glass rise" style="--d:.45"><div class="who">חגית</div><div class="tag">הבעיה</div><div class="prob">המשפחה לא הייתה מכוסה במקרה פטירה</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">ביטחון מלא למשפחה</div></div>
+      <div class="story glass rise" style="--d:.6"><div class="who">שוש</div><div class="tag">הבעיה</div><div class="prob">מיסוי כבד בפרישה</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">45,000 ₪ שנשארו אצלה</div></div>
+      <div class="story glass rise" style="--d:.75"><div class="who">ניר</div><div class="tag">הבעיה</div><div class="prob">שילם על ביטוח שלא היה צריך</div><div class="arrow"></div><div class="tag res">התוצאה</div><div class="res-txt">יותר נטו בכל חודש</div></div>
+    </div>
+    <div class="punch">איך עשינו את זה? <b>על זה בדיוק נדבר בפגישה.</b></div>
   </section>
 
   <!-- ===================== SLIDE 3 ===================== -->
-  <section class="slide s3" data-mood="2">
+  <section class="slide s3" id="checks" data-mood="2">
     <div class="pool" id="pool"></div>
     <div class="beam" id="beam"></div>
     <div class="head rise" style="--d:0">
@@ -402,7 +763,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
   </section>
 
   <!-- ===================== SLIDE 4 ===================== -->
-  <section class="slide s4" data-mood="3">
+  <section class="slide s4" id="takehome" data-mood="3">
     <div class="top rise" style="--d:0">
       <h1>אתם לא צריכים לדעת את כל התשובות הערב.<br><strong class="grad-text">קחו את השאלות האלו הביתה:</strong></h1>
       <p>הן תחילתה של שיחה חשובה על העתיד שלכם ועל המשפחה שלכם</p>
@@ -459,7 +820,9 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 <div class="qr-zoom" id="qrZoom"><div class="box" id="qrZoomBox"></div><div class="cap">סרקו לקבלת דוח המסלקה הפנסיונית שלכם</div></div>
 <div class="progress" id="progress"></div>
 <div class="dots" id="dots"></div>
-<div class="hint" id="hint">רווח / חצים למעבר · F למסך מלא · Q להגדלת הקוד</div>
+<div class="hint" id="hint">קליק קדימה · קליק ימני אחורה · F מסך מלא</div>
+<button class="navbtn" id="navPrev" aria-label="אחורה"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="navbtn" id="navNext" aria-label="קדימה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 
 <script>
 /* ============================================================
@@ -500,6 +863,7 @@ const moods = [
   { glow: 0.55, dim: 0.05, red: 0.8, spark: 0.6, speed: 1.0 },
   { glow: 0.15, dim: 0.55, red: 0.3, spark: 0.35, speed: 0.6 },
   { glow: 0.7, dim: 0.00, red: 1.2, spark: 1.0, speed: 1.1 },
+  { glow: 0.3, dim: 0.35, red: 1.0, spark: 0.4, speed: 0.7 },
 ];
 let mood = { ...moods[0] }, target = moods[0];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -582,13 +946,55 @@ const slides = [...document.querySelectorAll('.slide')];
 const dotsEl = document.getElementById('dots'), progress = document.getElementById('progress');
 let cur = 0, step = 0;
 
+const $ = id => document.getElementById(id);
+
+// counters: animate a number up to data-to
+function countUp(el, ms = 2000) {
+  const to = +el.dataset.to, t0 = performance.now();
+  const tick = now => {
+    const p = Math.min((now - t0) / ms, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(to * e).toLocaleString('en-US');
+    if (p < 1 && el.isConnected) el._raf = requestAnimationFrame(tick);
+  };
+  cancelAnimationFrame(el._raf); el._raf = requestAnimationFrame(tick);
+}
+function resetCount(el) { cancelAnimationFrame(el._raf); el.textContent = '0'; }
+
+// number: bars grow, then the difference
+const growBars = id => () => {
+  const bars = $(id).querySelector('.bars');
+  bars.classList.add('on');
+  bars.querySelectorAll('.bar').forEach(b => b.style.height = b.dataset.h + 'px');
+  bars.querySelectorAll('.count').forEach(c => countUp(c, 2200));
+};
+const showDiff = id => () => { const d = $(id).querySelector('.diff'); d.classList.add('on'); countUp(d.querySelector('.count'), 1800); };
+const cmpRows = () => $('compare').querySelectorAll('.cmp-row');
+const growRow = i => () => {
+  const r = cmpRows()[i]; r.classList.add('on', 'grown');
+  r.querySelectorAll('.hb-fill').forEach(f => f.style.width = f.dataset.w + 'px');
+  r.querySelectorAll('.hb-val').forEach(v => v.style.right = v.dataset.w + 'px');
+  r.querySelectorAll('.hb .count').forEach(c => countUp(c, 2000));
+};
+const diffRow = i => () => { const d = cmpRows()[i].querySelector('.cmp-diff'); d.classList.add('on'); countUp(d.querySelector('.count'), 1600); };
+const resetCompare = id => () => {
+  const sec = $(id), bars = sec.querySelector('.bars');
+  bars.classList.remove('on'); bars.querySelectorAll('.bar').forEach(b => b.style.height = '0px');
+  sec.querySelector('.diff').classList.remove('on'); sec.querySelectorAll('.count').forEach(resetCount);
+};
+
+// stories: reveal each result
+const storyCards = $('stories').querySelectorAll('.story');
+const showStory = i => () => storyCards[i].classList.add('on');
+
+const punch = id => () => $(id).querySelector('.punch').classList.add('on');
+
 // slide 2: family orbit
-const s2 = slides[1];
+const s2 = $('orbit');
 const lines = s2.querySelectorAll('.ln'), nodes = s2.querySelectorAll('.node');
 const lightNode = i => () => { lines[i].classList.add('on'); nodes[i].classList.add('on'); };
 
 // slide 3: the beam
-const s3 = slides[2];
+const s3 = $('checks');
 const checks = s3.querySelectorAll('.check'), beam = document.getElementById('beam'), pool = document.getElementById('pool');
 const SRC = { x: -60, y: -120 };
 function lightCheck(i) {
@@ -607,32 +1013,64 @@ function aimBeamIdle() {
   beam.style.width = '0px'; beam.style.transform = 'rotate(0.6rad)';
 }
 
+// each click first plays the slide's steps, then moves on (keyed by slide id)
 const steps = {
-  1: [lightNode(0), lightNode(1), lightNode(2), lightNode(3),
-      () => { document.getElementById('ring').classList.add('on'); document.getElementById('summary').classList.add('on'); }],
-  2: [lightCheck(0), lightCheck(1), lightCheck(2)],
+  why: [0, 1, 2].map(i => () => {
+    $('why').querySelectorAll('.path-card')[i].classList.add('lit');
+    if (i === 2) $('pathLine').style.transform = 'scaleX(1)';
+  }),
+  compare: [growRow(0), diffRow(0), growRow(1), diffRow(1)],
+  questions: [punch('questions')],
+  players: [() => $('playersRow').classList.add('focus'), punch('players')],
+  products: [punch('products')],
+  orbit: [lightNode(0), lightNode(1), lightNode(2), lightNode(3),
+      () => { $('ring').classList.add('on'); $('summary').classList.add('on'); }],
+  stories: [showStory(0), showStory(1), showStory(2), showStory(3), punch('stories')],
+  checks: [lightCheck(0), lightCheck(1), lightCheck(2)],
 };
+const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
-  1: () => s2.querySelectorAll('.on').forEach(e => e.classList.remove('on')),
-  2: () => { checks.forEach(c => c.classList.remove('lit', 'past')); beam.classList.remove('on'); pool.classList.remove('on'); aimBeamIdle(); },
+  why: () => { $('why').querySelectorAll('.path-card').forEach(c => c.classList.remove('lit')); $('pathLine').style.transform = ''; },
+  compare: () => $('compare').querySelectorAll('.cmp-row').forEach(r => {
+    r.classList.remove('on', 'grown'); r.querySelectorAll('.hb-fill').forEach(f => f.style.width = '0px');
+    r.querySelectorAll('.hb-val').forEach(v => v.style.right = '0px');
+    r.querySelector('.cmp-diff').classList.remove('on'); r.querySelectorAll('.count').forEach(resetCount);
+  }),
+  questions: () => clearPunch('questions'),
+  players: () => { $('playersRow').classList.remove('focus'); clearPunch('players'); },
+  products: () => clearPunch('products'),
+  orbit: () => s2.querySelectorAll('.on').forEach(e => e.classList.remove('on')),
+  stories: () => { storyCards.forEach(c => c.classList.remove('on')); clearPunch('stories'); },
+  checks: () => { checks.forEach(c => c.classList.remove('lit', 'past')); beam.classList.remove('on'); pool.classList.remove('on'); aimBeamIdle(); },
 };
 
-function go(i) {
+// play the current slide's steps up to (not including) step n
+function playTo(n) {
+  const s = steps[slides[cur].id] || [];
+  while (step < Math.min(n, s.length)) s[step++]();
+}
+function go(i, playAll) {
   if (i < 0 || i >= slides.length) return;
   slides[cur].classList.remove('visible');
-  if (resets[i]) resets[i]();
+  const r = resets[slides[i].id]; if (r) r();
   cur = i; step = 0;
   slides[cur].classList.add('visible');
   target = moods[+slides[cur].dataset.mood] || moods[0];
   [...dotsEl.children].forEach((d, k) => d.classList.toggle('active', k === cur));
   progress.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+  if (playAll) playTo(Infinity);
 }
 function next() {
-  const s = steps[cur];
+  const s = steps[slides[cur].id];
   if (s && step < s.length) { s[step++](); return; }
   go(cur + 1);
 }
-function prevSlide() { go(cur - 1); }
+// back: undo the last reveal on this slide; at its start, return to the
+// previous slide as it was left (fully revealed)
+function prevSlide() {
+  if (step > 0) { const n = step - 1; go(cur); playTo(n); return; }
+  go(cur - 1, true);
+}
 
 slides.forEach((_, i) => {
   const d = document.createElement('div'); d.className = 'dot';
@@ -661,7 +1099,21 @@ document.addEventListener('keydown', e => {
   }
   else if (k.toLowerCase() === 'q' || k === '/') { if (cur === slides.length - 1) toggleQR(true); }
 });
-document.addEventListener('click', () => next());
+/* mouse: click = forward, right-click = back, on-screen arrows */
+let swiped = false;
+document.addEventListener('click', () => { if (swiped) { swiped = false; return; } next(); });
+document.addEventListener('contextmenu', e => { e.preventDefault(); prevSlide(); });
+document.getElementById('navPrev').addEventListener('click', e => { e.stopPropagation(); prevSlide(); });
+document.getElementById('navNext').addEventListener('click', e => { e.stopPropagation(); next(); });
+
+/* touch: swipe right = forward (Hebrew page turn), swipe left = back */
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) { swiped = true; setTimeout(() => swiped = false, 400); dx > 0 ? next() : prevSlide(); }
+});
 
 /* hide cursor & hint when idle */
 let idleT; const hint = document.getElementById('hint');
