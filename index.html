@@ -510,7 +510,19 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .partner .badge svg { width: 38px; height: 38px; }
 .partner .txt { flex: 1; }
 .partner .txt small { display: block; font-size: 22px; font-weight: 300; color: var(--muted); }
-.partner .txt b { display: block; font-size: 36px; font-weight: 900; line-height: 1.2; margin-top: 4px; }
+.partner .txt { text-align: center; }
+.partner .txt b {
+  display: inline-block; font-size: 44px; font-weight: 900; line-height: 1.2; margin-top: 4px;
+  background: linear-gradient(100deg, #e4ecff 0%, #e4ecff 38%, #ffffff 45%, #ffe7b0 50%, #ffffff 55%, #e4ecff 62%, #e4ecff 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.partner.on .txt b { animation: glint 6s ease-in-out 1.3s infinite; }
+@keyframes glint {
+  0% { background-position: 100% 0; filter: none; }
+  12% { filter: drop-shadow(0 0 14px rgba(255,231,176,.55)); }
+  25%, 100% { background-position: 0% 0; filter: none; }
+}
 .partner .num { text-align: center; white-space: nowrap; }
 .partner .num .big { font-size: 74px; font-weight: 900; line-height: 1; }
 .partner .num .lbl { font-size: 24px; font-weight: 300; color: var(--muted); margin: 4px 0; }
