@@ -224,11 +224,11 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 /* ============================================================
    SLIDE 4 — the gift
 ============================================================ */
-.s4 .top { position: absolute; top: 44px; left: 0; right: 0; text-align: center; }
-.s4 .top h1 { font-size: 44px; font-weight: 400; line-height: 1.25; }
+.s4 .top { position: absolute; top: 70px; left: 0; right: 0; text-align: center; }
+.s4 .top h1 { font-size: 52px; font-weight: 400; line-height: 1.25; }
 .s4 .top h1 strong { font-weight: 900; }
-.s4 .top p { font-size: 22px; font-weight: 300; color: var(--muted); margin-top: 8px; }
-.gift-cols { position: absolute; top: 205px; left: 70px; right: 70px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.s4 .top p { font-size: 26px; font-weight: 300; color: var(--muted); margin-top: 8px; }
+.gift-cols { position: absolute; top: 290px; left: 70px; right: 70px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .gift {
   position: relative; border-radius: 26px; padding: 26px 28px 24px;
   background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.035) 60%);
@@ -250,10 +250,10 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
   font-size: 22px; font-weight: 900; color: #fff;
   background: linear-gradient(140deg, var(--blue-2), var(--blue)); box-shadow: 0 0 22px rgba(47,111,214,.7);
 }
-.gift h3 { font-size: 26px; line-height: 1.2; margin: 14px 0 14px; }
+.gift h3 { font-size: 30px; line-height: 1.2; margin: 14px 0 14px; }
 .gift ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-.gift li { font-size: 18.5px; font-weight: 300; line-height: 1.45; padding-right: 22px; position: relative; color: rgba(238,244,255,.88); }
-.gift li::before { content: ''; position: absolute; right: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--light); box-shadow: 0 0 10px var(--light); }
+.gift li { font-size: 22px; font-weight: 300; line-height: 1.45; padding-right: 22px; position: relative; color: rgba(238,244,255,.88); }
+.gift li::before { content: ''; position: absolute; right: 0; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--light); box-shadow: 0 0 10px var(--light); }
 .gift li.note { font-weight: 500; color: #fff; }
 .gift li.note::before { background: var(--red); box-shadow: 0 0 10px var(--red); }
 
@@ -609,6 +609,20 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .stories .punch { top: 720px; }
 
 /* full-screen QR for the room */
+/* ============================================================
+   SCAN — the QR on its own, large enough to scan from the back row
+============================================================ */
+.scan-head { position: absolute; top: 44px; left: 0; right: 0; text-align: center; }
+.scan-head h1 { font-size: 50px; font-weight: 800; }
+.scan-head p { font-size: 26px; font-weight: 300; color: var(--muted); margin-top: 10px; }
+.scan-qr { position: absolute; top: 175px; left: 0; right: 0; display: flex; justify-content: center; }
+.scan .qr { width: 470px; height: 470px; padding: 22px; border-radius: 30px; }
+.scan .qr::before, .scan .qr::after { inset: -14px; border-radius: 40px; }
+.scan .greet { position: absolute; top: 715px; left: 0; right: 0; text-align: center; }
+.scan .greet .flames { justify-content: center; }
+.scan .greet .hag { font-size: 54px; }
+.scan .greet .sub { font-size: 26px; }
+
 .qr-zoom {
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
   background: rgba(3,10,28,.86); backdrop-filter: blur(10px);
@@ -927,21 +941,22 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       </div>
     </div>
 
-    <div class="bottom">
-      <div class="qr-wrap rise" style="--d:1.1">
-        <div class="qr" id="qr"><div class="qr-slot" id="qrSlot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#06204d" d="M2 2.5h7m2 0h1m1 0h1m1 0h1m2 0h2m2 0h4m4 0h5m1 0h7m-41 1h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h3m1 0h1m3 0h1m7 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h2m1 0h4m4 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h2m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h1m2 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h2m1 0h2m1 0h1m2 0h3m1 0h2m1 0h4m1 0h1m-31 1h2m2 0h3m1 0h5m3 0h4m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h6m2 0h2m1 0h1m1 0h1m1 0h1m4 0h3m1 0h1m4 0h8m1 0h3m-40 1h1m1 0h5m7 0h1m2 0h1m1 0h1m1 0h2m4 0h1m1 0h1m3 0h3m1 0h2m-40 1h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3m4 0h2m2 0h1m1 0h1m1 0h5m2 0h1m-40 1h3m2 0h2m2 0h4m1 0h1m1 0h2m1 0h2m1 0h5m2 0h3m3 0h1m1 0h3m-40 1h3m1 0h1m3 0h6m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-41 1h1m2 0h1m1 0h4m3 0h2m1 0h2m3 0h2m1 0h1m3 0h6m1 0h1m3 0h1m1 0h1m-39 1h4m2 0h4m1 0h1m1 0h1m1 0h4m2 0h2m3 0h1m1 0h1m3 0h1m2 0h1m-37 1h1m1 0h1m1 0h3m3 0h1m1 0h4m4 0h4m2 0h1m2 0h1m1 0h1m3 0h1m3 0h1m-41 1h2m1 0h2m4 0h1m4 0h1m3 0h2m3 0h3m1 0h1m4 0h2m1 0h1m2 0h1m-38 1h1m4 0h1m1 0h3m4 0h4m1 0h1m3 0h5m1 0h1m5 0h2m-38 1h6m3 0h1m1 0h1m4 0h2m6 0h1m1 0h1m1 0h6m1 0h1m1 0h2m1 0h1m-41 1h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m6 0h1m2 0h4m1 0h1m1 0h2m1 0h4m-40 1h1m1 0h2m5 0h8m1 0h2m1 0h2m1 0h3m1 0h9m1 0h3m-40 1h6m2 0h1m2 0h1m1 0h6m1 0h2m1 0h1m3 0h3m1 0h2m3 0h1m1 0h1m-39 1h2m1 0h2m3 0h2m1 0h1m2 0h2m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h3m1 0h1m-40 1h1m2 0h5m3 0h4m1 0h1m2 0h1m2 0h3m2 0h3m1 0h1m6 0h1m-35 1h2m3 0h5m2 0h2m1 0h2m2 0h3m1 0h2m2 0h2m1 0h1m2 0h2m1 0h1m-40 1h3m1 0h3m3 0h1m3 0h1m3 0h1m2 0h2m1 0h2m2 0h4m1 0h4m1 0h2m-41 1h4m3 0h1m3 0h2m5 0h1m2 0h2m2 0h1m2 0h1m2 0h2m1 0h2m1 0h1m-38 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h9m1 0h1m2 0h4m1 0h3m1 0h1m-39 1h5m4 0h1m1 0h2m1 0h2m2 0h3m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m-40 1h1m1 0h3m1 0h3m2 0h4m1 0h1m1 0h1m1 0h2m4 0h2m1 0h2m2 0h2m1 0h2m-34 1h2m3 0h6m11 0h1m2 0h2m3 0h1m2 0h2m1 0h1m-40 1h1m4 0h5m1 0h1m2 0h1m3 0h3m1 0h2m1 0h1m1 0h3m1 0h5m1 0h2m-32 1h1m1 0h1m1 0h4m2 0h2m1 0h2m1 0h1m4 0h4m3 0h1m2 0h2m-41 1h7m1 0h1m2 0h1m3 0h1m2 0h2m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h2m-38 1h1m5 0h1m3 0h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m3 0h1m2 0h2m-41 1h1m1 0h3m1 0h1m3 0h4m1 0h1m4 0h1m2 0h6m1 0h1m1 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m4 0h2m2 0h4m2 0h2m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h2m5 0h2m4 0h1m2 0h1m1 0h1m-41 1h1m5 0h1m4 0h4m3 0h3m1 0h2m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-40 1h7m2 0h1m1 0h2m2 0h6m9 0h1m1 0h1m1 0h1m4 0h1"/></svg></div></div>
-        <div class="qr-text">
-          <h3>רוצים לקבל את דוח המסלקה הפנסיונית שלכם?</h3>
-          <p>סרקו את הקוד, ונוציא אותו עבורכם דרך המשרד של סאני.</p>
-        </div>
-      </div>
-      <div class="greet rise" style="--d:1.35">
-        <div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="hag grad-text">חג חנוכה שמח!</div>
-        <div class="sub">ושנמשיך להאיר יחד את העתיד הפיננסי</div>
-      </div>
-    </div>
   </section>
+
+  <!-- ===================== SCAN — large QR for the mislaka report, Hanukkah greeting ===================== -->
+  <section class="slide scan" id="scan" data-mood="3">
+    <div class="scan-head rise" style="--d:0">
+      <h1>רוצים לקבל את <span class="grad-text">דוח המסלקה הפנסיונית</span> שלכם?</h1>
+      <p>סרקו את הקוד במצלמת הטלפון, ונוציא אותו עבורכם דרך המשרד של סאני</p>
+    </div>
+    <div class="scan-qr rise" style="--d:.35">
+      <div class="qr" id="qr"><div class="qr-slot" id="qrSlot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#06204d" d="M2 2.5h7m2 0h1m1 0h1m1 0h1m2 0h2m2 0h4m4 0h5m1 0h7m-41 1h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h3m1 0h1m3 0h1m7 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h2m1 0h4m4 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h2m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h1m2 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h2m1 0h2m1 0h1m2 0h3m1 0h2m1 0h4m1 0h1m-31 1h2m2 0h3m1 0h5m3 0h4m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h6m2 0h2m1 0h1m1 0h1m1 0h1m4 0h3m1 0h1m4 0h8m1 0h3m-40 1h1m1 0h5m7 0h1m2 0h1m1 0h1m1 0h2m4 0h1m1 0h1m3 0h3m1 0h2m-40 1h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3m4 0h2m2 0h1m1 0h1m1 0h5m2 0h1m-40 1h3m2 0h2m2 0h4m1 0h1m1 0h2m1 0h2m1 0h5m2 0h3m3 0h1m1 0h3m-40 1h3m1 0h1m3 0h6m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-41 1h1m2 0h1m1 0h4m3 0h2m1 0h2m3 0h2m1 0h1m3 0h6m1 0h1m3 0h1m1 0h1m-39 1h4m2 0h4m1 0h1m1 0h1m1 0h4m2 0h2m3 0h1m1 0h1m3 0h1m2 0h1m-37 1h1m1 0h1m1 0h3m3 0h1m1 0h4m4 0h4m2 0h1m2 0h1m1 0h1m3 0h1m3 0h1m-41 1h2m1 0h2m4 0h1m4 0h1m3 0h2m3 0h3m1 0h1m4 0h2m1 0h1m2 0h1m-38 1h1m4 0h1m1 0h3m4 0h4m1 0h1m3 0h5m1 0h1m5 0h2m-38 1h6m3 0h1m1 0h1m4 0h2m6 0h1m1 0h1m1 0h6m1 0h1m1 0h2m1 0h1m-41 1h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m6 0h1m2 0h4m1 0h1m1 0h2m1 0h4m-40 1h1m1 0h2m5 0h8m1 0h2m1 0h2m1 0h3m1 0h9m1 0h3m-40 1h6m2 0h1m2 0h1m1 0h6m1 0h2m1 0h1m3 0h3m1 0h2m3 0h1m1 0h1m-39 1h2m1 0h2m3 0h2m1 0h1m2 0h2m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h3m1 0h1m-40 1h1m2 0h5m3 0h4m1 0h1m2 0h1m2 0h3m2 0h3m1 0h1m6 0h1m-35 1h2m3 0h5m2 0h2m1 0h2m2 0h3m1 0h2m2 0h2m1 0h1m2 0h2m1 0h1m-40 1h3m1 0h3m3 0h1m3 0h1m3 0h1m2 0h2m1 0h2m2 0h4m1 0h4m1 0h2m-41 1h4m3 0h1m3 0h2m5 0h1m2 0h2m2 0h1m2 0h1m2 0h2m1 0h2m1 0h1m-38 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h9m1 0h1m2 0h4m1 0h3m1 0h1m-39 1h5m4 0h1m1 0h2m1 0h2m2 0h3m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m-40 1h1m1 0h3m1 0h3m2 0h4m1 0h1m1 0h1m1 0h2m4 0h2m1 0h2m2 0h2m1 0h2m-34 1h2m3 0h6m11 0h1m2 0h2m3 0h1m2 0h2m1 0h1m-40 1h1m4 0h5m1 0h1m2 0h1m3 0h3m1 0h2m1 0h1m1 0h3m1 0h5m1 0h2m-32 1h1m1 0h1m1 0h4m2 0h2m1 0h2m1 0h1m4 0h4m3 0h1m2 0h2m-41 1h7m1 0h1m2 0h1m3 0h1m2 0h2m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h2m-38 1h1m5 0h1m3 0h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m3 0h1m2 0h2m-41 1h1m1 0h3m1 0h1m3 0h4m1 0h1m4 0h1m2 0h6m1 0h1m1 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m4 0h2m2 0h4m2 0h2m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h2m5 0h2m4 0h1m2 0h1m1 0h1m-41 1h1m5 0h1m4 0h4m3 0h3m1 0h2m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-40 1h7m2 0h1m1 0h2m2 0h6m9 0h1m1 0h1m1 0h1m4 0h1"/></svg></div></div>
+    </div>
+    <div class="greet rise" style="--d:.8">
+      <div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hag grad-text">חג חנוכה שמח!</div>
+      <div class="sub">ושנמשיך להאיר יחד את העתיד הפיננסי</div>
+    </div>
 
 </div>
 
