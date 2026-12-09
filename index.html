@@ -493,13 +493,29 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .dna-row { position: absolute; top: 320px; left: 90px; right: 90px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
 .dna-card {
   padding: 34px 26px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;
-  opacity: .3; filter: blur(1px); transform: translateY(10px) scale(.97);
-  transition: opacity .9s var(--ease), filter .9s var(--ease), transform 1s var(--ease), box-shadow 1s;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28);
+}
+/* a ring of light runs once around each card in turn, card to card, once the slide has settled */
+@property --ring { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.dna-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ring), transparent 0 68%, rgba(156,195,255,.85) 82%, #ffffff 89%, rgba(255,231,176,.95) 93%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; filter: drop-shadow(0 0 6px rgba(200,220,255,.8));
+}
+.slide.visible .dna-card::before { animation: ringrun 6s linear infinite; animation-delay: calc(1.6s + var(--i) * 1.5s); }
+@keyframes ringrun {
+  0% { --ring: 0deg; opacity: 0; }
+  4% { opacity: 1; }
+  21% { opacity: 1; }
+  25% { --ring: 360deg; opacity: 0; }
+  100% { --ring: 360deg; opacity: 0; }
 }
 .dna-card .badge { width: 76px; height: 76px; border-radius: 22px; }
 .dna-card .badge svg { width: 38px; height: 38px; }
 .dna-card h3 { font-size: 30px; line-height: 1.15; }
-.dna-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
 .partner {
   position: absolute; left: 190px; right: 190px; top: 600px; padding: 30px 44px; display: flex; align-items: center; gap: 40px;
   border-color: rgba(156,195,255,.5);
@@ -678,10 +694,10 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     </div>
     <canvas class="helix rise" style="--d:.2" id="helix" aria-hidden="true"></canvas>
     <div class="dna-row">
-      <div class="dna-card glass rise" style="--d:.3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>פתרונות של סוכנות בוטיק</h3></div>
-      <div class="dna-card glass rise" style="--d:.4"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M12 17.5s-2-1.2-2-2.6a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.4-2 2.6-2 2.6z"/></svg></div><h3>יחס אישי</h3></div>
-      <div class="dna-card glass rise" style="--d:.5"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>זמינות</h3></div>
-      <div class="dna-card glass rise" style="--d:.6"><div class="badge"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div><h3>שירות VIP</h3></div>
+      <div class="dna-card glass rise" style="--d:.3; --i:0"><div class="badge"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>פתרונות של סוכנות בוטיק</h3></div>
+      <div class="dna-card glass rise" style="--d:.4; --i:1"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M12 17.5s-2-1.2-2-2.6a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.4-2 2.6-2 2.6z"/></svg></div><h3>יחס אישי</h3></div>
+      <div class="dna-card glass rise" style="--d:.5; --i:2"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>זמינות</h3></div>
+      <div class="dna-card glass rise" style="--d:.6; --i:3"><div class="badge"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div><h3>שירות VIP</h3></div>
     </div>
     <div class="partner glass" id="partner">
       <div class="badge"><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -1087,8 +1103,7 @@ const steps = {
   compare: [growRow(0), diffRow(0), growRow(1), diffRow(1)],
   questions: [punch('questions')],
   players: [() => $('playersRow').classList.add('focus'), punch('players')],
-  dna: [0, 1, 2, 3].map(i => () => $('dna').querySelectorAll('.dna-card')[i].classList.add('lit'))
-    .concat(() => { $('partner').classList.add('on'); countUp($('partner').querySelector('.count'), 1600); }),
+  dna: [() => { $('partner').classList.add('on'); countUp($('partner').querySelector('.count'), 1600); }],
   products: [punch('products')],
   orbit: [lightNode(0), lightNode(1), lightNode(2), lightNode(3), lightNode(4),
       () => { $('ring').classList.add('on'); $('summary').classList.add('on'); }],
@@ -1103,7 +1118,7 @@ const resets = {
   }),
   questions: () => clearPunch('questions'),
   players: () => { $('playersRow').classList.remove('focus'); clearPunch('players'); },
-  dna: () => { $('dna').querySelectorAll('.dna-card').forEach(c => c.classList.remove('lit')); $('partner').classList.remove('on'); resetCount($('partner').querySelector('.count')); },
+  dna: () => { $('partner').classList.remove('on'); resetCount($('partner').querySelector('.count')); },
   products: () => clearPunch('products'),
   orbit: () => s2.querySelectorAll('.on').forEach(e => e.classList.remove('on')),
 };
